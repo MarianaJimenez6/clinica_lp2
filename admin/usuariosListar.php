@@ -1,8 +1,8 @@
 <?php
-include("config/conexion.php");
+include("config/db.php");
 
 $sql = "*SELECT * FROM Medicos";
-$resultado = mysqli_query($conexion, $sql);
+$resultado = mysqli_query($db, $sql);
 ?>
 
 <h2>Lista de Médicos</h2>

@@ -1,9 +1,9 @@
 <?php
-require "config/conexion.php";
+require "config/db.php";
 
 $id = $_GET['id'];
 
-$medico = mysqli_query($conexion, "SELECT * FROM medico WHERE id=$id");
+$medico = mysqli_query($db, "SELECT * FROM medico WHERE id=$id");
 $med = mysqli_fetch_assoc($medico);
 
 $especialidades = mysqli_query($conexion, "SELECT * FROM especialidad");
@@ -25,11 +25,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 id_especialidad='$espec'
             WHERE id=$id";
 
-    if (mysqli_query($conexion, $sql)) {
+    if (mysqli_query($db, $sql)) {
         header("Location: index.php");
         exit;
     } else {
-        echo "Error: " . mysqli_error($conexion);
+        echo "Error: " . mysqli_error($db);
     }
 }
 ?>

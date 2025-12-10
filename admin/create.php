@@ -1,5 +1,5 @@
 <?php
-require "config/conexion.php";
+require "config/db.php";
 
 // Obtener listas
 $especialidades = mysqli_query($conexion, "SELECT * FROM especialidad");
